@@ -12,11 +12,11 @@ overview.innerHTML = `
     </nav>
   </header>
   <div class="overview-tabs" role="tablist" aria-label="Credential information">
-    <button class="selected" role="tab" aria-selected="true" id="overview-tab" aria-controls="overview-content">Overview</button>
-    <button role="tab" aria-selected="false" id="details-tab" aria-controls="details-content">Details</button>
+    <button class="selected" role="tab" aria-selected="true" id="overview-tab" aria-controls="overview-content" data-text="overviewTab">Overview</button>
+    <button role="tab" aria-selected="false" id="details-tab" aria-controls="details-content" data-text="detailsTab">Details</button>
   </div>
   <div id="overview-content" role="tabpanel" aria-labelledby="overview-tab">
-    <dl class="identity-fields"><div><dt>ID Number</dt><dd data-text="idNumber"></dd></div><div><dt>Date of Birth</dt><dd data-text="dateOfBirth"></dd></div><div><dt>Class</dt><dd data-text="credentialClass"></dd></div></dl>
+    <dl class="identity-fields"><div><dt data-text="idNumberLabel">ID Number</dt><dd data-text="idNumber"></dd></div><div><dt data-text="dateOfBirthLabel">Date of Birth</dt><dd data-text="dateOfBirth"></dd></div><div><dt data-text="classLabel">Class</dt><dd data-text="credentialClass"></dd></div></dl>
     <section class="holder"><h2 data-text="holderName"></h2><p data-text="holderAddress"></p><span class="holder-badge" data-text="holderBadge"></span></section>
   </div>
   <div id="details-content" role="tabpanel" aria-labelledby="details-tab" hidden>
@@ -88,10 +88,10 @@ function closeSettings() { settingsPage.hidden = true; document.querySelector('.
 document.querySelector('.settings').addEventListener('click', openSettings);
 settingsPage.querySelector('.settings-back').addEventListener('click', closeSettings);
 settingsPage.addEventListener('keydown', event => { if(event.key === 'Escape') closeSettings(); });
-settingsPage.querySelectorAll('[data-setting]').forEach(button => button.addEventListener('click', () => notify(button.dataset.setting + ' screen has not been added yet.')));
-settingsPage.querySelector('[aria-label="Unlock with Face ID"]').addEventListener('change', event => { if(event.target.checked) notify('Preview only: Face ID authentication is not connected.'); });
+settingsPage.querySelectorAll('[data-setting]').forEach(button => button.addEventListener('click', () => notify(window.APP_TEXT.messageScreenUnavailable.replace('{screen}', button.querySelector('[data-text]').textContent))));
+settingsPage.querySelector('[aria-label="Unlock with Face ID"]').addEventListener('change', event => { if(event.target.checked) notify(window.APP_TEXT.messageFaceIdPreview); });
 if(new URLSearchParams(location.search).get('state') === 'settings') openSettings();
-document.querySelector('.validate').addEventListener('click', () => notify(hasCredential ? 'Preview credential added.' : 'You have no credentials to validate.'));
+document.querySelector('.validate').addEventListener('click', () => notify(hasCredential ? window.APP_TEXT.messageCredentialAdded : window.APP_TEXT.messageNoCredentials));
 // Use index.html?state=added to open the red-card state directly.
 if (new URLSearchParams(location.search).get('state') === 'added') addCredential();
 const card = document.querySelector('.credential');
@@ -114,12 +114,12 @@ card.addEventListener('keydown', event => {
 });
 overview.querySelector('.close-overview').addEventListener('click', closeOverview);
 overview.addEventListener('keydown', event => { if (event.key === 'Escape') closeOverview(); });
-overview.querySelector('.overview-menu').addEventListener('click', () => notify('No additional options added.'));
+overview.querySelector('.overview-menu').addEventListener('click', () => notify(window.APP_TEXT.messageNoOptions));
 overview.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
   overview.querySelectorAll('[role="tab"]').forEach(item => { const selected = item === tab; item.classList.toggle('selected', selected); item.setAttribute('aria-selected', String(selected)); document.getElementById(item.getAttribute('aria-controls')).hidden = !selected; });
 }));
 if (new URLSearchParams(location.search).get('state') === 'overview') { addCredential(); openOverview(); }
-overview.querySelectorAll('.detail-link').forEach(button => button.addEventListener('click', () => notify('No linked screen added yet.')));
+overview.querySelectorAll('.detail-link').forEach(button => button.addEventListener('click', () => notify(window.APP_TEXT.messageNoLinkedScreen)));
 if (new URLSearchParams(location.search).get('state') === 'details') {
   addCredential(); openOverview(); document.getElementById('details-tab').click();
 }
@@ -137,10 +137,13 @@ const credentialEditor = document.createElement('form');
 credentialEditor.className = 'overview credential-editor';
 credentialEditor.hidden = true;
 credentialEditor.setAttribute('aria-label', 'Add a credential');
-credentialEditor.innerHTML = `<header><nav><button type="button" class="round cancel-credential" aria-label="Cancel adding credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></button><div class="heading"><h1>Add a Credential</h1></div><button class="save-credential" type="submit">Save</button></nav></header><div class="overview-tabs"><span class="editor-overview-label">Overview</span></div><div class="editor-fields">${document.getElementById('overview-content').innerHTML}</div>`;
+credentialEditor.innerHTML = `<header><nav><button type="button" class="round cancel-credential" aria-label="Cancel adding credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></button><div class="heading"><h1 data-text="addFormTitle">Add a Credential</h1></div><button class="save-credential" type="submit" data-text="saveButton">Save</button></nav></header><div class="overview-tabs"><span class="editor-overview-label" data-text="overviewTab">Overview</span></div><div class="editor-fields">${document.getElementById('overview-content').innerHTML}</div>`;
 const editableFields = {
-  idNumber: 'ID Number', dateOfBirth: 'Date of Birth', credentialClass: 'Class',
-  holderName: 'Name', holderAddress: 'Address'
+  idNumber: window.APP_TEXT.idNumberLabel,
+  dateOfBirth: window.APP_TEXT.dateOfBirthLabel,
+  credentialClass: window.APP_TEXT.classLabel,
+  holderName: window.APP_TEXT.nameInputLabel,
+  holderAddress: window.APP_TEXT.addressInputLabel
 };
 Object.entries(editableFields).forEach(([key, label]) => {
   const target = credentialEditor.querySelector(`[data-text="${key}"]`);
@@ -179,5 +182,43 @@ credentialEditor.addEventListener('submit', event => {
   card.focus();
 });
 if (new URLSearchParams(location.search).get('state') === 'add') openCredentialEditor();
+
+// All app copy comes from text.js. Use stable selectors so renamed labels keep working.
+function bindText(selector, key) {
+  document.querySelectorAll(selector).forEach(element => {
+    element.dataset.text = key;
+    element.textContent = window.APP_TEXT[key];
+  });
+}
+bindText('.empty p', 'emptyMessage');
+bindText('.empty .add', 'addButton');
+bindText('.settings-header h1', 'settingsTitle');
+bindText('.settings-version', 'settingsVersion');
+const settingLabels = {
+  'Change Passcode': 'settingsPasscode', 'Renewal Reminders': 'settingsRenewals',
+  'Validation History': 'settingsHistory', 'About': 'settingsAbout',
+  'Troubleshooting': 'settingsTroubleshooting', 'Send Feedback': 'settingsFeedback',
+  'Log Out': 'settingsLogout'
+};
+Object.entries(settingLabels).forEach(([setting, key]) => bindText(`[data-setting="${setting}"] > span:first-child`, key));
+bindText('.settings-row:has([aria-label="Unlock with Face ID"]) > span', 'settingsFaceId');
+bindText('.settings-row:has([aria-label="Validation Sounds"]) > span', 'settingsSounds');
+document.querySelectorAll('[data-text]').forEach(element => {
+  // Preserve form inputs nested inside the cloned value containers.
+  if (!element.querySelector('.credential-field')) element.textContent = window.APP_TEXT[element.dataset.text];
+});
+document.title = window.APP_TEXT.browserTitle;
+const accessibleLabels = [
+  ['.settings', 'settingsButtonAria'], ['[data-add]', 'addButtonAria'],
+  ['.close-overview,.settings-back', 'backButtonAria'], ['.overview-menu', 'moreButtonAria'],
+  ['.cancel-credential', 'cancelButtonAria'], ['.overview-tabs[role="tablist"]', 'tabsAria'],
+  ['.credential', 'credentialAria'], ['.settings-page', 'settingsTitle'],
+  ['.credential-editor', 'addFormTitle'], ['.overview:not(.credential-editor)', 'overviewAria']
+];
+accessibleLabels.forEach(([selector, key]) => document.querySelectorAll(selector).forEach(element => element.setAttribute('aria-label', window.APP_TEXT[key])));
+const toggles = settingsPage.querySelectorAll('.settings-toggle');
+toggles[0].setAttribute('aria-label', window.APP_TEXT.settingsFaceId);
+toggles[1].setAttribute('aria-label', window.APP_TEXT.settingsSounds);
+document.querySelector('.details-footer-image').alt = window.APP_TEXT.footerImageAlt;
 
 

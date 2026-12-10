@@ -107,4 +107,127 @@ window.APP_TEXT = {
 
   // DETAILS > SECTION 10 > BLACK PHONE NUMBER below the gray phone label.
   detailsPhoneNumber: "13 10 84",
+
+  // ================================================================
+  // ALL OTHER HEADERS, LABELS, BUTTONS AND MESSAGES
+  // Existing Overview/Details values remain above, unchanged.
+  // Change the words inside quotes. Keep {screen} in its message.
+  // ================================================================
+
+  // BROWSER TAB > title shown in the browser tab.
+  browserTitle: "Credentials",
+
+  // HOME > empty screen > sentence above Add a Credential.
+  emptyMessage: "You have no credentials added...",
+
+  // HOME > empty screen > clickable Add a Credential text.
+  addButton: "Add a Credential",
+
+  // OPEN CARD AND ADD FORM > red tab bar > left tab.
+  overviewTab: "Overview",
+
+  // OPEN CARD > red tab bar > right tab.
+  detailsTab: "Details",
+
+  // OVERVIEW AND ADD FORM > label ABOVE the ID number value.
+  idNumberLabel: "ID Number",
+
+  // OVERVIEW AND ADD FORM > label ABOVE the birth date value.
+  dateOfBirthLabel: "Date of Birth",
+
+  // OVERVIEW AND ADD FORM > label ABOVE the class value.
+  classLabel: "Class",
+
+  // ADD FORM > black header > centered title.
+  addFormTitle: "Add a Credential",
+
+  // ADD FORM > black header > top-right save button.
+  saveButton: "Save",
+
+  // ADD FORM > name field > hint when empty and accessibility label.
+  nameInputLabel: "Name",
+
+  // ADD FORM > address field > hint when empty and accessibility label.
+  addressInputLabel: "Address",
+
+  // SETTINGS > black header > centered title.
+  settingsTitle: "Settings",
+
+  // SETTINGS > first white group > first row.
+  settingsPasscode: "Change Passcode",
+
+  // SETTINGS > first white group > second row beside toggle.
+  settingsFaceId: "Unlock with Face ID",
+
+  // SETTINGS > first white group > third row beside toggle.
+  settingsSounds: "Validation Sounds",
+
+  // SETTINGS > first white group > fourth row.
+  settingsRenewals: "Renewal Reminders",
+
+  // SETTINGS > second white group > first row.
+  settingsHistory: "Validation History",
+
+  // SETTINGS > second white group > second row.
+  settingsAbout: "About",
+
+  // SETTINGS > second white group > third row.
+  settingsTroubleshooting: "Troubleshooting",
+
+  // SETTINGS > second white group > fourth row.
+  settingsFeedback: "Send Feedback",
+
+  // SETTINGS > gray line below second white group.
+  settingsVersion: "Version 1.9.1 (184701)",
+
+  // SETTINGS > final separate white row.
+  settingsLogout: "Log Out",
+
+  // POP-UP MESSAGE > selecting an unfinished Settings row.
+  // {screen} is replaced with the edited name of the selected row.
+  messageScreenUnavailable: "{screen} screen has not been added yet.",
+
+  // POP-UP MESSAGE > turning on the Face ID preview toggle.
+  messageFaceIdPreview: "Preview only: Face ID authentication is not connected.",
+
+  // POP-UP MESSAGE > Validate button when a card exists.
+  messageCredentialAdded: "Preview credential added.",
+
+  // POP-UP MESSAGE > Validate button before a card exists.
+  messageNoCredentials: "You have no credentials to validate.",
+
+  // POP-UP MESSAGE > three dots in the open-card header.
+  messageNoOptions: "No additional options added.",
+
+  // POP-UP MESSAGE > purple links in Details.
+  messageNoLinkedScreen: "No linked screen added yet.",
+
+  // ACCESSIBILITY > home gear button (no visible wording).
+  settingsButtonAria: "Settings",
+
+  // ACCESSIBILITY > home plus button (no visible wording).
+  addButtonAria: "Add a credential",
+
+  // ACCESSIBILITY > down/back arrow buttons.
+  backButtonAria: "Back to credentials",
+
+  // ACCESSIBILITY > three-dot button.
+  moreButtonAria: "More options",
+
+  // ACCESSIBILITY > down arrow in Add Credential form.
+  cancelButtonAria: "Cancel adding credential",
+
+  // ACCESSIBILITY > Overview/Details tabs group.
+  tabsAria: "Credential information",
+
+  // ACCESSIBILITY > clickable red credential card.
+  credentialAria: "Open credential overview",
+
+  // ACCESSIBILITY > open credential screen.
+  overviewAria: "Credential overview",
+
+  // DETAILS > footer image > alternative text if image cannot load.
+  // Words within the actual picture are part of the image, not text.js.
+  footerImageAlt: "Attached image",
 };
+
