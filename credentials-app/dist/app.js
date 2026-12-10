@@ -34,6 +34,16 @@ overview.innerHTML = `
     <div class="detail-end-space" aria-hidden="true"></div>
   </div>`;
 document.querySelector('.app').append(overview);
+// Remove simulated phone chrome; the device supplies its own status bar.
+document.querySelectorAll('.status').forEach(bar => bar.remove());
+// Keep arrow scrolling available even when a button inside Details has focus.
+overview.addEventListener('keydown', event => {
+  if (document.getElementById('details-content').hidden) return;
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    overview.scrollBy({ top: event.key === 'ArrowDown' ? 64 : -64 });
+  }
+});
 document.querySelectorAll('[data-text]').forEach(el => { el.textContent = window.APP_TEXT[el.dataset.text]; });
 let hasCredential = false;
 function addCredential() {
