@@ -51,7 +51,7 @@ function addCredential() {
   document.querySelector('.empty').hidden = true;
   document.querySelector('.credential').hidden = false;
 }
-document.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', addCredential));
+document.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => openCredentialEditor()));
 let timer;
 function notify(message) {
   const notice = document.querySelector('.notice');
@@ -131,5 +131,53 @@ if (new URLSearchParams(location.search).get('state') === 'pictures') {
   addCredential(); openOverview(); document.getElementById('details-tab').click();
   requestAnimationFrame(() => overview.querySelector('.detail-pictures').scrollIntoView({block:'start'}));
 }
+
+// Add-credential form: keep the Overview layout and edit only its values/address.
+const credentialEditor = document.createElement('form');
+credentialEditor.className = 'overview credential-editor';
+credentialEditor.hidden = true;
+credentialEditor.setAttribute('aria-label', 'Add a credential');
+credentialEditor.innerHTML = `<header><nav><button type="button" class="round cancel-credential" aria-label="Cancel adding credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></button><div class="heading"><h1>Add a Credential</h1></div><button class="save-credential" type="submit">Save</button></nav></header><div class="overview-tabs"><span class="editor-overview-label">Overview</span></div><div class="editor-fields">${document.getElementById('overview-content').innerHTML}</div>`;
+const editableFields = {
+  idNumber: 'ID Number', dateOfBirth: 'Date of Birth', credentialClass: 'Class',
+  holderName: 'Name', holderAddress: 'Address'
+};
+Object.entries(editableFields).forEach(([key, label]) => {
+  const target = credentialEditor.querySelector(`[data-text="${key}"]`);
+  const input = document.createElement(key === 'holderAddress' ? 'textarea' : 'input');
+  input.name = key;
+  input.className = 'credential-field';
+  input.setAttribute('aria-label', label);
+  input.placeholder = label;
+  input.autocomplete = 'off';
+  input.required = true;
+  if (key === 'holderAddress') input.rows = 2;
+  target.replaceChildren(input);
+});
+document.querySelector('.app').append(credentialEditor);
+function openCredentialEditor() {
+  Object.keys(editableFields).forEach(key => {
+    credentialEditor.elements.namedItem(key).value = hasCredential ? overview.querySelector(`[data-text="${key}"]`).textContent : '';
+  });
+  credentialEditor.hidden = false;
+  credentialEditor.scrollTop = 0;
+  credentialEditor.elements.namedItem('idNumber').focus();
+}
+function closeCredentialEditor() {
+  credentialEditor.hidden = true;
+  document.querySelector('[data-add]').focus();
+}
+credentialEditor.querySelector('.cancel-credential').addEventListener('click', closeCredentialEditor);
+credentialEditor.addEventListener('keydown', event => { if (event.key === 'Escape') closeCredentialEditor(); });
+credentialEditor.addEventListener('submit', event => {
+  event.preventDefault();
+  Object.keys(editableFields).forEach(key => {
+    overview.querySelector(`[data-text="${key}"]`).textContent = credentialEditor.elements.namedItem(key).value.trim();
+  });
+  addCredential();
+  closeCredentialEditor();
+  card.focus();
+});
+if (new URLSearchParams(location.search).get('state') === 'add') openCredentialEditor();
 
 
