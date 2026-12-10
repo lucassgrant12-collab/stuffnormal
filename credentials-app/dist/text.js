@@ -130,13 +130,13 @@ window.APP_TEXT = {
   detailsTab: "Details",
 
   // OVERVIEW AND ADD FORM > label ABOVE the ID number value.
-  idNumberLabel: "xxxxxxx xxxxxx",
+  idNumberLabel: "License Number",
 
   // OVERVIEW AND ADD FORM > label ABOVE the birth date value.
-  dateOfBirthLabel: "xxxx xx xxxxx",
+  dateOfBirthLabel: "Date of Birth",
 
   // OVERVIEW AND ADD FORM > label ABOVE the class value.
-  classLabel: "xxxxx",
+  classLabel: "Class",
 
   // ADD FORM > black header > centered title.
   addFormTitle: "Add a Credential",
@@ -230,14 +230,13 @@ window.APP_TEXT = {
   // Words within the actual picture are part of the image, not text.js.
   footerImageAlt: "Attached image",
 
-  // ADD CREDENTIAL FORM > photo slot to the RIGHT of ID, birth date and class.
-  // Clicking this label opens your device's picture chooser.
+  // ADD FORM > picture chooser label inside the photo area.
   portraitUploadLabel: "Upload photo",
 
-  // OVERVIEW > uploaded portrait > alternative text for accessibility.
+  // OVERVIEW > uploaded photo > accessibility description.
   portraitAlt: "Credential photo",
 
-  // POP-UP MESSAGE > picture chooser > selecting a file that is not an image.
+  // UPLOAD ERROR > shown if the chosen file is not an image.
   portraitFileError: "Please choose an image file.",
 };
 
