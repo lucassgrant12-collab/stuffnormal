@@ -67,7 +67,7 @@
 .portrait-picker>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .portrait-picker:focus-within{outline:2px solid #787cff;outline-offset:-3px}
 /* Overview reference adjustment: more room below Class and a taller portrait. */
-.identity-fields{height:72.2cqw;border-bottom:.5px solid #e7e7e9}
+.identity-fields{height:72.2cqw}
 .credential-editor .identity-fields{min-height:72.2cqw}
 .identity-fields::before{top:.5cqw}
 .credential-portrait{height:65cqw}
