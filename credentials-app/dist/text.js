@@ -229,5 +229,15 @@ window.APP_TEXT = {
   // DETAILS > footer image > alternative text if image cannot load.
   // Words within the actual picture are part of the image, not text.js.
   footerImageAlt: "Attached image",
+
+  // ADD CREDENTIAL FORM > photo slot to the RIGHT of ID, birth date and class.
+  // Clicking this label opens your device's picture chooser.
+  portraitUploadLabel: "Upload photo",
+
+  // OVERVIEW > uploaded portrait > alternative text for accessibility.
+  portraitAlt: "Credential photo",
+
+  // POP-UP MESSAGE > picture chooser > selecting a file that is not an image.
+  portraitFileError: "Please choose an image file.",
 };
 

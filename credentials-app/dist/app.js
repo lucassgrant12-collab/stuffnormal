@@ -132,6 +132,22 @@ if (new URLSearchParams(location.search).get('state') === 'pictures') {
   requestAnimationFrame(() => overview.querySelector('.detail-pictures').scrollIntoView({block:'start'}));
 }
 
+// Portrait sits in the existing blank space to the right of the Overview values.
+const portrait = document.createElement('div');
+portrait.className = 'credential-portrait';
+portrait.innerHTML = '<div class="portrait-placeholder" aria-hidden="true"></div><img class="portrait-image" hidden>';
+overview.querySelector('.identity-fields').append(portrait);
+portrait.querySelector('img').alt = window.APP_TEXT.portraitAlt;
+let savedPortraitUrl = null;
+let draftPortraitUrl = null;
+function renderPortrait(slot, url) {
+  const image = slot.querySelector('.portrait-image');
+  image.hidden = !url;
+  slot.querySelector('.portrait-placeholder').hidden = Boolean(url);
+  if (url) image.src = url;
+  else image.removeAttribute('src');
+}
+
 // Add-credential form: keep the Overview layout and edit only its values/address.
 const credentialEditor = document.createElement('form');
 credentialEditor.className = 'overview credential-editor';
@@ -158,7 +174,31 @@ Object.entries(editableFields).forEach(([key, label]) => {
   target.replaceChildren(input);
 });
 document.querySelector('.app').append(credentialEditor);
+const editorPortrait = credentialEditor.querySelector('.credential-portrait');
+const portraitPicker = document.createElement('label');
+portraitPicker.className = 'portrait-picker';
+const portraitPickerText = document.createElement('span');
+portraitPickerText.dataset.text = 'portraitUploadLabel';
+portraitPickerText.textContent = window.APP_TEXT.portraitUploadLabel;
+const portraitInput = document.createElement('input');
+portraitInput.type = 'file';
+portraitInput.accept = 'image/*';
+portraitInput.setAttribute('aria-label', window.APP_TEXT.portraitUploadLabel);
+portraitPicker.append(portraitPickerText, portraitInput);
+editorPortrait.append(portraitPicker);
+portraitInput.addEventListener('change', () => {
+  const file = portraitInput.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { notify(window.APP_TEXT.portraitFileError); return; }
+  if (draftPortraitUrl && draftPortraitUrl !== savedPortraitUrl) URL.revokeObjectURL(draftPortraitUrl);
+  draftPortraitUrl = URL.createObjectURL(file);
+  renderPortrait(editorPortrait, draftPortraitUrl);
+  portraitInput.value = '';
+});
 function openCredentialEditor() {
+  if (draftPortraitUrl && draftPortraitUrl !== savedPortraitUrl) URL.revokeObjectURL(draftPortraitUrl);
+  draftPortraitUrl = savedPortraitUrl;
+  renderPortrait(editorPortrait, draftPortraitUrl);
   Object.keys(editableFields).forEach(key => {
     credentialEditor.elements.namedItem(key).value = hasCredential ? overview.querySelector(`[data-text="${key}"]`).textContent : '';
   });
@@ -174,6 +214,9 @@ credentialEditor.querySelector('.cancel-credential').addEventListener('click', c
 credentialEditor.addEventListener('keydown', event => { if (event.key === 'Escape') closeCredentialEditor(); });
 credentialEditor.addEventListener('submit', event => {
   event.preventDefault();
+  if (savedPortraitUrl && savedPortraitUrl !== draftPortraitUrl) URL.revokeObjectURL(savedPortraitUrl);
+  savedPortraitUrl = draftPortraitUrl;
+  renderPortrait(portrait, savedPortraitUrl);
   Object.keys(editableFields).forEach(key => {
     overview.querySelector(`[data-text="${key}"]`).textContent = credentialEditor.elements.namedItem(key).value.trim();
   });
