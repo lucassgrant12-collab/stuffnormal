@@ -1,0 +1,95 @@
+const overview = document.createElement('section');
+overview.className = 'overview';
+overview.hidden = true;
+overview.setAttribute('aria-label', 'Credential overview');
+overview.innerHTML = `
+  <header>
+    <div class="status"><span>1:07 <span class="silent">&#128263;</span></span><span class="signals"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi" aria-label="Wi-Fi">&#9684;</span><span class="battery">14</span></span></div>
+    <nav>
+      <button class="round close-overview" aria-label="Back to credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+      <div class="heading"><h1 data-text="overviewTitle"></h1><p data-text="overviewSubtitle"></p></div>
+      <button class="round overview-menu" aria-label="More options"><span aria-hidden="true">&#8226;&#8226;&#8226;</span></button>
+    </nav>
+  </header>
+  <div class="overview-tabs" role="tablist" aria-label="Credential information">
+    <button class="selected" role="tab" aria-selected="true" id="overview-tab" aria-controls="overview-content">Overview</button>
+    <button role="tab" aria-selected="false" id="details-tab" aria-controls="details-content">Details</button>
+  </div>
+  <div id="overview-content" role="tabpanel" aria-labelledby="overview-tab">
+    <dl class="identity-fields"><div><dt>ID Number</dt><dd data-text="idNumber"></dd></div><div><dt>Date of Birth</dt><dd data-text="dateOfBirth"></dd></div><div><dt>Class</dt><dd data-text="credentialClass"></dd></div></dl>
+    <section class="holder"><h2 data-text="holderName"></h2><p data-text="holderAddress"></p><span class="holder-badge" data-text="holderBadge"></span></section>
+  </div>
+  <div id="details-content" role="tabpanel" aria-labelledby="details-tab" hidden>
+    <section class="detail-intro detail-section"><p class="detail-muted" data-text="detailsIntroLabel"></p><h2 data-text="detailsIntroTitle"></h2><p class="detail-body" data-text="detailsIntroBody"></p></section>
+    <section class="detail-status detail-section"><p class="detail-green" data-text="detailsStatus"></p><h2 data-text="detailsStatusTitle"></h2><p class="detail-body" data-text="detailsStatusBody"></p><button class="detail-link" data-text="detailsStatusLink"></button></section>
+    <section class="detail-health detail-section"><svg viewBox="0 0 32 30" aria-hidden="true"><path fill="#ef1329" d="M16 28 3 16C-5 6 8-4 16 5c8-9 21 1 13 11Z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M1 15h7l3-6 5 13 4-7h11"/></svg><h2 data-text="detailsHealthTitle"></h2></section>
+    <section class="detail-bottom detail-section"><p class="detail-muted" data-text="detailsBottomLabel"></p><div class="detail-values"><strong data-text="detailsBottomValue"></strong><strong data-text="detailsBottomSecondary"></strong></div><button class="detail-link" data-text="detailsBottomLink"></button></section>
+    <footer class="detail-footer"><p class="detail-muted" data-text="detailsFooter"></p></footer>
+    <section id="details-extra" class="detail-extra detail-section"><p class="detail-muted" data-text="detailsExtraLabel"></p><h2 data-text="detailsExtraValue"></h2></section>
+    <section class="detail-extra detail-section"><p class="detail-muted" data-text="detailsParagraphLabel"></p><h2 data-text="detailsParagraph"></h2></section>
+    <section class="detail-extra detail-section"><p class="detail-muted" data-text="detailsQuestion"></p><h2 data-text="detailsAnswer"></h2></section>
+    <section class="detail-contact detail-section"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="currentColor" d="m8 4 5-1 2 4-3 2 1 3-3 2-4-2-2 2-1-5zm8 8 5-1 3 5-4 5-1 4-5-2v-6l-3-2z"/></svg><h2 data-text="detailsWebsiteText"></h2></section>
+    <section class="detail-contact detail-section"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M5 2h5l2 7-4 3c2 4 4 6 8 8l3-4 7 2v5c0 2-2 3-4 3C11 25 3 17 2 6c0-2 1-4 3-4z"/></svg><div><p class="detail-muted" data-text="detailsPhoneLabel"></p><h2 data-text="detailsPhoneNumber"></h2></div></section>
+    <section class="detail-pictures"><img class="details-footer-image" src="images/details-footer.png" alt="Attached image"></section>
+    <div class="detail-end-space" aria-hidden="true"></div>
+  </div>`;
+document.querySelector('.app').append(overview);
+document.querySelectorAll('[data-text]').forEach(el => { el.textContent = window.APP_TEXT[el.dataset.text]; });
+let hasCredential = false;
+function addCredential() {
+  hasCredential = true;
+  document.querySelector('.empty').hidden = true;
+  document.querySelector('.credential').hidden = false;
+}
+document.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', addCredential));
+let timer;
+function notify(message) {
+  const notice = document.querySelector('.notice');
+  notice.textContent = message;
+  notice.hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => { notice.hidden = true; }, 2500);
+}
+document.querySelector('.settings').addEventListener('click', () => notify('Settings screen has not been added yet.'));
+document.querySelector('.validate').addEventListener('click', () => notify(hasCredential ? 'Preview credential added.' : 'You have no credentials to validate.'));
+// Use index.html?state=added to open the red-card state directly.
+if (new URLSearchParams(location.search).get('state') === 'added') addCredential();
+const card = document.querySelector('.credential');
+card.setAttribute('role', 'button');
+card.setAttribute('tabindex', '0');
+card.setAttribute('aria-label', 'Open credential overview');
+function openOverview() {
+  overview.hidden = false;
+  document.querySelector('.app').classList.add('show-overview');
+  overview.querySelector('.close-overview').focus();
+}
+function closeOverview() {
+  overview.hidden = true;
+  document.querySelector('.app').classList.remove('show-overview');
+  card.focus();
+}
+card.addEventListener('click', openOverview);
+card.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openOverview(); }
+});
+overview.querySelector('.close-overview').addEventListener('click', closeOverview);
+overview.addEventListener('keydown', event => { if (event.key === 'Escape') closeOverview(); });
+overview.querySelector('.overview-menu').addEventListener('click', () => notify('No additional options added.'));
+overview.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
+  overview.querySelectorAll('[role="tab"]').forEach(item => { const selected = item === tab; item.classList.toggle('selected', selected); item.setAttribute('aria-selected', String(selected)); document.getElementById(item.getAttribute('aria-controls')).hidden = !selected; });
+}));
+if (new URLSearchParams(location.search).get('state') === 'overview') { addCredential(); openOverview(); }
+overview.querySelectorAll('.detail-link').forEach(button => button.addEventListener('click', () => notify('No linked screen added yet.')));
+if (new URLSearchParams(location.search).get('state') === 'details') {
+  addCredential(); openOverview(); document.getElementById('details-tab').click();
+}
+if (new URLSearchParams(location.search).get('state') === 'details-bottom') {
+  addCredential(); openOverview(); document.getElementById('details-tab').click();
+  requestAnimationFrame(() => overview.querySelector('.detail-footer').scrollIntoView({block:'start'}));
+}
+if (new URLSearchParams(location.search).get('state') === 'pictures') {
+  addCredential(); openOverview(); document.getElementById('details-tab').click();
+  requestAnimationFrame(() => overview.querySelector('.detail-pictures').scrollIntoView({block:'start'}));
+}
+
+
