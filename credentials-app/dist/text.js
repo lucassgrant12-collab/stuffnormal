@@ -130,13 +130,13 @@ window.APP_TEXT = {
   detailsTab: "Details",
 
   // OVERVIEW AND ADD FORM > label ABOVE the ID number value.
-  idNumberLabel: "ID Number",
+  idNumberLabel: "xxxxxxx xxxxxx",
 
   // OVERVIEW AND ADD FORM > label ABOVE the birth date value.
-  dateOfBirthLabel: "Date of Birth",
+  dateOfBirthLabel: "xxxx xx xxxxx",
 
   // OVERVIEW AND ADD FORM > label ABOVE the class value.
-  classLabel: "Class",
+  classLabel: "xxxxx",
 
   // ADD FORM > black header > centered title.
   addFormTitle: "Add a Credential",
