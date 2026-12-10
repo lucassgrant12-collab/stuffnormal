@@ -34,10 +34,10 @@ window.APP_TEXT = {
   credentialClass: "C",
 
   // OVERVIEW > BELOW FIRST DIVIDER > LARGE BLACK NAME heading.
-  holderName: "FirstName LastName",
+  holderName: "xxxxxxx xxxxx",
 
   // OVERVIEW > NAME SECTION > GRAY ADDRESS directly below the name.
-  holderAddress: "x street suburb SA postcode",
+  holderAddress: "xxxxxx",
 
   // OVERVIEW > NAME SECTION > WHITE TEXT inside the small GRAY BADGE below the address.
   holderBadge: "P2",
