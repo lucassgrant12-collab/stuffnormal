@@ -60,7 +60,37 @@ function notify(message) {
   clearTimeout(timer);
   timer = setTimeout(() => { notice.hidden = true; }, 2500);
 }
-document.querySelector('.settings').addEventListener('click', () => notify('Settings screen has not been added yet.'));
+const settingsPage = document.createElement('section');
+settingsPage.className = 'settings-page';
+settingsPage.hidden = true;
+settingsPage.setAttribute('aria-label', 'Settings');
+settingsPage.innerHTML = `
+  <header class="settings-header"><button class="round settings-back" aria-label="Back to credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><h1>Settings</h1></header>
+  <div class="settings-body">
+    <div class="settings-group">
+      <button class="settings-row" data-setting="Change Passcode"><span>Change Passcode</span><span class="settings-chevron" aria-hidden="true"></span></button>
+      <label class="settings-row"><span>Unlock with Face ID</span><input type="checkbox" class="settings-toggle" aria-label="Unlock with Face ID"></label>
+      <label class="settings-row"><span>Validation Sounds</span><input type="checkbox" class="settings-toggle" aria-label="Validation Sounds"></label>
+      <button class="settings-row" data-setting="Renewal Reminders"><span>Renewal Reminders</span><span class="settings-chevron" aria-hidden="true"></span></button>
+    </div>
+    <div class="settings-group settings-secondary">
+      <button class="settings-row" data-setting="Validation History"><span>Validation History</span><span class="settings-chevron" aria-hidden="true"></span></button>
+      <button class="settings-row" data-setting="About"><span>About</span><span class="settings-chevron" aria-hidden="true"></span></button>
+      <button class="settings-row" data-setting="Troubleshooting"><span>Troubleshooting</span><span class="settings-chevron" aria-hidden="true"></span></button>
+      <button class="settings-row" data-setting="Send Feedback"><span>Send Feedback</span><span class="settings-chevron" aria-hidden="true"></span></button>
+    </div>
+    <p class="settings-version">Version 1.9.1 (184701)</p>
+    <div class="settings-group settings-logout"><button class="settings-row" data-setting="Log Out"><span>Log Out</span></button></div>
+  </div>`;
+document.querySelector('.app').append(settingsPage);
+function openSettings() { settingsPage.hidden = false; settingsPage.querySelector('.settings-back').focus(); }
+function closeSettings() { settingsPage.hidden = true; document.querySelector('.settings').focus(); }
+document.querySelector('.settings').addEventListener('click', openSettings);
+settingsPage.querySelector('.settings-back').addEventListener('click', closeSettings);
+settingsPage.addEventListener('keydown', event => { if(event.key === 'Escape') closeSettings(); });
+settingsPage.querySelectorAll('[data-setting]').forEach(button => button.addEventListener('click', () => notify(button.dataset.setting + ' screen has not been added yet.')));
+settingsPage.querySelector('[aria-label="Unlock with Face ID"]').addEventListener('change', event => { if(event.target.checked) notify('Preview only: Face ID authentication is not connected.'); });
+if(new URLSearchParams(location.search).get('state') === 'settings') openSettings();
 document.querySelector('.validate').addEventListener('click', () => notify(hasCredential ? 'Preview credential added.' : 'You have no credentials to validate.'));
 // Use index.html?state=added to open the red-card state directly.
 if (new URLSearchParams(location.search).get('state') === 'added') addCredential();
